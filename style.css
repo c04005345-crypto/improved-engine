@@ -1,0 +1,40 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#f5d14b;
+  --muted:#9aa7b2;
+}
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+html,body{height:100%;margin:0;background:#0a0520;color:#e6eef6}
+main{max-width:980px;margin:24px auto;padding:16px;position:relative;z-index:2}
+h1{margin:4px 0 12px}
+#hud{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+#hud > div{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:6px}
+button{background:var(--accent);border:none;padding:8px 12px;border-radius:6px;color:#08101a;cursor:pointer;font-weight:600}
+button:hover:not(:disabled){opacity:0.9}
+button:disabled{opacity:0.5;cursor:not-allowed}
+canvas#game{display:block;width:100%;height:auto;border-radius:8px;background:#08121b;box-shadow:0 6px 18px rgba(0,0,0,0.6);position:relative;z-index:1}
+#instructions, #reflection{margin-top:14px;background:rgba(255,255,255,0.02);padding:12px;border-radius:8px}
+textarea{width:100%;border-radius:6px;padding:8px;background:rgba(0,0,0,0.25);color:#e6eef6;border:1px solid rgba(255,255,255,0.03)}
+
+/* small responsive */
+@media (max-width:640px){
+  main{padding:10px}
+}
+
+/* High score styling */
+#hud > div.high{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(245,209,75,0.02));padding:8px 14px;border-radius:8px;font-weight:700;color:var(--accent);}
+#hud span#highScore{font-size:1.05rem;color:var(--accent);}
+
+/* Toast for short messages (e.g. New High Score) */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(12px);bottom:22px;background:var(--accent);color:#071018;padding:8px 14px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,0.5);opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:9999;font-weight:700}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Modal for pre-start warning */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9998}
+.modal .modal-content{background:var(--panel);padding:18px;border-radius:10px;max-width:420px;color:#e6eef6;box-shadow:0 12px 36px rgba(0,0,0,0.6);text-align:center}
+.modal .modal-content h3{margin-top:0}
+.modal .modal-content button{margin-top:12px;background:var(--accent);border:none;padding:10px 20px;border-radius:6px;color:#08101a;cursor:pointer;font-weight:600;font-size:1rem}
+.modal .modal-content button:hover{opacity:0.9}
+.modal[hidden]{display:none}
+

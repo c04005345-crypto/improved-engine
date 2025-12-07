@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Keyboard Ninja — Holiday Targets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bgCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0"></canvas>
+  <main>
+    <h1>Keyboard Ninja — Holiday Targets</h1>
+
+    <section id="hud">
+      <div>Score: <span id="score">0</span></div>
+      <div class="high">High Score: <span id="highScore">0</span></div>
+      <div>Time: <span id="time">90</span>s</div>
+      <button id="startBtn" disabled>Start Game</button>
+      <button id="pauseBtn" disabled>Pause</button>
+      <button id="muteBtn">🔊 Sound</button>
+      <button id="restartBtn">Restart</button>
+    </section>
+
+    <canvas id="game" width="800" height="500" aria-label="Game canvas"></canvas>
+
+    <section id="instructions">
+      <h2>How to play</h2>
+      <ol>
+        <li>Click or tap the falling hats and ornaments to destroy them.</li>
+        <li>Targets fall from the top — click quickly before they fall off the screen.</li>
+        <li>Destroy as many as you can before the timer (1:30) ends to increase your score.</li>
+      </ol>
+    </section>
+
+    <!-- Pre-start warning modal: must acknowledge before starting -->
+    <div id="warningModal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h3>Warning</h3>
+        <p>Slice the falling hats and ornaments to increase your score. DO NOT hit the bunnies — you will lose 5 points if you do! Clear as many targets as you can before the timer (1:30) ends.</p>
+        <button id="ackBtn">I Understand</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="background.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
